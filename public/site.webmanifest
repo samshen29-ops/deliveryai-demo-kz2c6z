@@ -1,0 +1,10 @@
+{
+  "name": "Maison Élan",
+  "short_name": "Élan",
+  "description": "Silk scarves painted in Paris, printed in Como.",
+  "theme_color": "#202923",
+  "background_color": "#F3EEE5",
+  "display": "standalone",
+  "start_url": "./",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

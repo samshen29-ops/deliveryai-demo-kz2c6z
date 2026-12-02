@@ -1,93 +1,104 @@
-# 沸点火锅点单演示
+# Maison Élan — Silk Scarf Storefront
 
-一个面向火锅门店场景的移动端点单与履约流程演示项目，用于展示从绑定餐桌、多人点餐到订单履约和结账支付的完整体验。
+一个以真丝方巾为主题的双语国际独立站概念项目。品牌设定为往返于巴黎与科莫之间的虚构 maison：巴黎手绘、科莫印制、意大利手工卷边。
 
-> 本项目为概念演示，不代表正式产品。
+站点以 React SPA 形式交付，所有商品、内容、购物袋、心愿单、搜索与结算流程均在浏览器中完整运行，可直接静态部署到 GitHub Pages。
 
-## 功能介绍
+> 这是概念独立站，不是真实运营商店。结算为前端演示流程，不会产生扣款或发货。
 
-- 绑定餐桌并进入点餐流程
-- 按分类浏览、搜索和选择菜品
-- 配置菜品规格、口味及下单人
-- 多人协同点餐与购物车管理
-- 查看订单制作及上菜进度
-- 呼叫加汤、饮料、餐具和结账服务
-- 模拟菜品售罄、服务响应及履约状态
-- 模拟结账和支付成功流程
-- 支持中英文切换和老人模式
+## 页面与功能
+
+- 品牌首页：编辑式主视觉、精选系列、工坊故事、系列入口、系结指南、手记与订阅
+- 商店：全系列、按系列筛选、价格/新品排序、快速加购、心愿单
+- 商品详情：三种查看方式、配色切换、数量选择、作品故事、工艺细节、养护与配送说明
+- 工坊：品牌故事、制作流程、工艺数字与材质理念
+- 手记：文章列表与完整文章详情、引语、下一篇
+- 客户服务：真丝养护、配送、退换、联系与 FAQ
+- 购物袋：数量调整、免邮进度、订单摘要
+- 结算：地址与配送方式、表单校验、演示订单确认、购物袋清空
+- 全站搜索、心愿单、中英文切换（价格随语言切换 USD / CNY）、移动端菜单
+- 响应式布局、键盘焦点、ARIA、`prefers-reduced-motion`、结构化数据与按页 SEO
+- 隐私政策与使用条款页面
 
 ## 技术栈
 
-- React 18
-- TypeScript
-- Vite
-- Tailwind CSS
-- Radix UI
-- i18next
-- Playwright
+- React 18 + TypeScript
+- Vite 6
+- Tailwind CSS 3.4
+- Radix UI Dialog（搜索、购物袋、移动菜单）
+- lucide-react
+- i18next / react-i18next（中 / 英）
+- Playwright（E2E）
 
-## 环境要求
-
-- Node.js 18 或更高版本
-- npm 9 或更高版本
+状态使用 React Context + `useReducer` 之外的轻量 `useState` 管理；商品与内容为静态数据。无后端 API。
 
 ## 本地开发
 
-安装依赖：
-
 ```bash
 npm install
-```
-
-启动开发服务：
-
-```bash
 npm run dev
 ```
 
-服务默认运行在 `http://localhost:5173`。如果该端口已被占用，Vite 会自动选择其他可用端口。
+默认访问 `http://localhost:5173`。
 
 ## 常用命令
 
 ```bash
-# 启动开发服务
-npm run dev
-
-# 执行代码检查
-npm run lint
-
-# 构建生产版本
-npm run build
+npm run dev      # 本地开发
+npm run lint     # ESLint，零警告
+npm run build    # tsc -b && vite build，输出到 dist/
+npx playwright test
 ```
 
-生产构建产物会生成在 `dist/` 目录。
+## 路由
 
-## 项目结构
+使用 hash 路由以兼容 GitHub Pages 子路径部署：
+
+| 地址 | 页面 |
+| --- | --- |
+| `#/` | 首页 |
+| `#/shop` | 商店，可用 `?collection=new/signature/limited/bestseller` 筛选 |
+| `#/products/:slug` | 商品详情 |
+| `#/atelier` | 工坊 |
+| `#/journal` | 手记列表 |
+| `#/journal/:slug` | 文章详情 |
+| `#/wishlist` | 心愿单 |
+| `#/cart` | 购物袋 |
+| `#/checkout` | 结算 |
+| `#/order/:id` | 订单确认 |
+| `#/care` | 客户服务 |
+| `#/privacy` / `#/terms` | 隐私政策 / 使用条款 |
+
+## 目录结构
 
 ```text
-.
-├── e2e/                    # Playwright 端到端测试
-├── server/                 # 演示服务端
-├── src/
-│   ├── assets/             # 图片资源
-│   ├── components/         # 页面及通用组件
-│   ├── data/               # 菜单等演示数据
-│   ├── hooks/              # React Hooks
-│   ├── state/              # 订单状态管理
-│   ├── App.tsx             # 应用入口组件
-│   ├── i18n.ts             # 中英文文案
-│   └── index.css           # 全局样式
-├── index.html
-├── tailwind.config.js
-└── vite.config.ts
+src/
+├── components/          # 布局、商品卡、丝巾 SVG、抽屉、搜索等
+├── data/                # 商品与手记内容（中英双语）
+├── hooks/               # 路由、语言、SEO、购物袋 hooks
+├── lib/                 # 金额、存储、购物袋与订单工具
+├── pages/               # 页面级组件
+├── state/               # CartProvider 与 Context
+├── assets/fonts/        # 自托管 Cormorant Garamond / Manrope
+├── i18n.ts              # UI 文案（中 / 英）
+├── index.css            # 字体、基础样式、纹理、动效
+└── App.tsx              # 路由分发与全局抽屉
+public/images/           # 本地化摄影素材
+public/og-image.jpg      # 社交分享图
 ```
 
-## 预览模式
+## 内容维护
 
-访问以下地址可以直接进入已绑定餐桌并带有购物车数据的菜单预览：
+- 商品：`src/data/products.ts`，每个商品包含双语名称、故事、配色、图案、价格与图片。
+- 手记：`src/data/journal.ts`。
+- 界面文案：`src/i18n.ts` 的 `en` / `zh` 两处需同步。
+- 丝巾图案：`src/components/ScarfArt.tsx`，使用可复用的 SVG 图案与配色板生成商品视觉。
+- `localStorage` key：`i18nextLng`、`maison-elan-cart`、`maison-elan-wishlist`、`maison-elan-last-order`、`maison-elan-newsletter`；全部通过 `try/catch` 降级。
 
-```text
-http://localhost:5173/?preview=menu
-```
+## 部署
 
-实际端口以 Vite 启动日志为准。
+`vite.config.ts` 使用 `base: './'`。所有站内图片、字体与资源引用均使用相对路径，可直接部署到 GitHub Pages 项目子路径。
+
+## 素材说明
+
+摄影素材来自 [Pexels](https://www.pexels.com/license/)，并已本地化为 WebP。商品、品牌、人物故事与图案均为虚构创作。字体为 Cormorant Garamond 与 Manrope，采用 SIL Open Font License。
