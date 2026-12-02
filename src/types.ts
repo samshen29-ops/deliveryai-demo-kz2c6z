@@ -1,69 +1,71 @@
-export type OrderStage = 'submitted' | 'accepted' | 'cooking' | 'served'
-export type ViewName = 'home' | 'welcome' | 'menu' | 'order' | 'checkout'
+export type Locale = 'en' | 'zh'
+export type Localized = { en: string; zh: string }
+
+export type PatternName = 'garden' | 'riviera' | 'kyoto' | 'marrakech' | 'cartographer' | 'citrus'
+
+export interface ScarfPalette {
+  bg: string
+  ink: string
+  accent: string
+  soft: string
+}
+
+export interface Colorway {
+  id: string
+  name: Localized
+  hex: string
+  palette: ScarfPalette
+}
+
+export type ProductCollection = 'signature' | 'new' | 'limited' | 'bestseller'
 
 export interface Product {
   id: string
-  name: string
-  description: string
-  category: string
-  price: number
+  slug: string
+  name: Localized
+  subtitle: Localized
+  priceUsd: number
+  priceCny: number
+  collection: ProductCollection
+  pattern: PatternName
+  colorways: Colorway[]
+  story: Localized
+  inspiration: Localized
+  notes: Localized[]
   image: string
-  badge?: string
-  orderedCount?: number
-  options?: {
-    portion?: string[]
-    flavor?: string[]
-    spicy?: string[]
-  }
+  detailImage: string
+  edition?: Localized
 }
 
-export interface CartItem {
-  uid: string
+export interface CartLine {
   productId: string
-  name: string
-  price: number
+  colorwayId: string
   quantity: number
+}
+
+export interface CartContextValue {
+  lines: CartLine[]
+  wishlist: string[]
+  add: (productId: string, colorwayId: string, quantity?: number) => void
+  setQuantity: (productId: string, colorwayId: string, quantity: number) => void
+  remove: (productId: string, colorwayId: string) => void
+  clear: () => void
+  toggleWishlist: (productId: string) => void
+  isWishlisted: (productId: string) => boolean
+  count: number
+  subtotalUsd: number
+  subtotalCny: number
+}
+
+export interface JournalArticle {
+  slug: string
+  category: Localized
+  title: Localized
+  excerpt: Localized
+  readTime: Localized
   image: string
-  spec: string
-  orderedBy: string
+  date: Localized
+  paragraphs: Localized[]
+  quote: Localized
+  quoteBy: Localized
 }
-
-export interface OrderItem extends CartItem {
-  stage: OrderStage
-  cancelState?: 'requested' | 'approved'
-}
-
-export interface ServiceRequest {
-  id: string
-  type: string
-  createdAt: string
-  status: 'waiting' | 'responded'
-}
-
-export interface AppState {
-  view: ViewName
-  table: string | null
-  diners: string[]
-  cart: CartItem[]
-  orderItems: OrderItem[]
-  orderStage: OrderStage
-  soldOut: string[]
-  services: ServiceRequest[]
-  paid: boolean
-  lastMessage: string
-}
-
-export type AppAction =
-  | { type: 'BIND_TABLE'; table: string }
-  | { type: 'SET_VIEW'; view: ViewName }
-  | { type: 'ADD_CART'; item: CartItem }
-  | { type: 'CHANGE_QTY'; uid: string; delta: number }
-  | { type: 'SUBMIT_ORDER' }
-  | { type: 'SET_STAGE'; stage: OrderStage }
-  | { type: 'TOGGLE_SOLD_OUT'; productId: string }
-  | { type: 'CALL_SERVICE'; service: string }
-  | { type: 'RESPOND_SERVICES' }
-  | { type: 'REQUEST_CANCEL'; uid: string }
-  | { type: 'PAY' }
-  | { type: 'RESET' }
-  | { type: 'SET_MESSAGE'; message: string }

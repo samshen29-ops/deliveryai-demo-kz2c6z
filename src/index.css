@@ -1,40 +1,142 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap');
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('./assets/fonts/cormorant-garamond-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  src: url('./assets/fonts/cormorant-garamond-italic-latin.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('./assets/fonts/manrope-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root { color: #211f1c; background: #fbf5ea; font-synthesis: none; }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; min-width: 320px; min-height: 100vh; background: #fbf5ea; }
-button, input { font: inherit; }
-::selection { background: #ffddd8; color: #a9231a; }
-
-/* 老人模式全局基础：放大字号约 1.25 倍 */
-.elderly { font-size: 125%; }
-
-/* 老人模式：增强对比度，提升半透明文字不透明度至 WCAG AA（≥ 4.5:1） */
-.elderly .text-rice-200\/40 { color: rgb(243 230 208 / 0.8); }
-.elderly .text-rice-200\/60 { color: rgb(243 230 208 / 0.9); }
-.elderly .text-white\/30 { color: rgb(255 255 255 / 0.75); }
-.elderly .text-white\/40 { color: rgb(255 255 255 / 0.8); }
-
-/* 老人模式：主要交互元素触控区域 ≥ 44px */
-.elderly button { min-height: 2.2rem; }
-
-/* 界面状态切换平滑过渡 */
-html { transition: background-color 250ms ease, color 250ms ease, font-size 250ms ease; }
-html * {
-  transition-property: background-color, border-color, color, fill, stroke, font-size;
-  transition-duration: 250ms;
-  transition-timing-function: ease;
+:root {
+  color: #202923;
+  background: #f3eee5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
 }
 
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f3eee5;
+  color: #202923;
+  font-family: Manrope, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+button, input, select, textarea { font: inherit; }
+button, select { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+img { display: block; }
+::selection { background: #6e2a2e; color: #f3eee5; }
+
+h1, h2, h3, .font-display { text-wrap: balance; }
+p { text-wrap: pretty; }
+
 @layer utilities {
-  .safe-bottom { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
-  .paper-noise {
-    background-image: radial-gradient(rgba(170, 110, 60, .08) .7px, transparent .7px);
-    background-size: 12px 12px;
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    color: rgb(32 41 35 / 0.46);
+    font-size: 8px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
   }
+  .eyebrow::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+    flex-shrink: 0;
+    background: rgb(32 41 35 / 0.32);
+  }
+  .nav-link {
+    position: relative;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+    color: rgb(32 41 35 / 0.58);
+    transition: color 250ms ease;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -7px;
+    height: 1px;
+    background: #6e2a2e;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 300ms ease;
+  }
+  .nav-link:hover, .nav-link-active { color: #202923; }
+  .nav-link:hover::after, .nav-link-active::after { transform: scaleX(1); }
   .scrollbar-none::-webkit-scrollbar { display: none; }
+  .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+  .texture-grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+    background-size: 220px 220px;
+  }
+  .scarf-fabric {
+    position: relative;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14), inset 22px 0 40px rgb(0 0 0 / 0.06), 0 20px 50px rgb(31 28 22 / 0.18);
+  }
+  .scarf-sheen {
+    background:
+      linear-gradient(118deg, transparent 0%, transparent 18%, rgb(255 255 255 / 0.10) 25%, transparent 31%, transparent 54%, rgb(255 255 255 / 0.07) 62%, transparent 68%),
+      linear-gradient(28deg, transparent 0%, transparent 42%, rgb(0 0 0 / 0.06) 50%, transparent 58%);
+    mix-blend-mode: soft-light;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 900ms cubic-bezier(.22,.8,.24,1), transform 900ms cubic-bezier(.22,.8,.24,1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+summary::-webkit-details-marker { display: none; }
+summary::marker { content: ''; }
+
+:focus-visible {
+  outline: 2px solid #6e2a2e;
+  outline-offset: 3px;
+}
+
+input[type='radio'] { accent-color: #6e2a2e; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

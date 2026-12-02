@@ -1,22 +1,47 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#fbf5ea" />
-    <meta name="description" content="沸点火锅点单与门店履约概念演示，非官方产品" />
-    <title>沸点 · 火锅点单概念演示</title>
+    <meta name="theme-color" content="#F3EEE5" />
+    <meta name="description" content="Maison Élan creates hand-finished silk scarves, painted in Paris and printed in Como. Discover the Autumn / Winter 2026 collection." />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Maison Élan" />
+    <meta property="og:site_name" content="Maison Élan" />
+    <meta property="og:title" content="Maison Élan — Stories, printed in silk" />
+    <meta property="og:description" content="Hand-finished silk scarves, painted in Paris and printed in Como." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./og-image.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <link rel="preload" href="./images/hero.webp" as="image" type="image/webp" />
+    <title>Maison Élan — Silk scarves, painted in Paris, printed in Como</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Maison Élan",
+        "description": "Hand-finished silk scarves, painted in Paris and printed in Como.",
+        "email": "bonjour@maisonelan.com",
+        "foundingDate": "2018",
+        "address": { "@type": "PostalAddress", "addressLocality": "Paris", "addressCountry": "FR" },
+        "sameAs": ["https://instagram.com", "https://pinterest.com"]
+      }
+    </script>
     <script>
       (function () {
-        // 同步设置初始语言到 html lang 属性
         try {
           var lang = localStorage.getItem('i18nextLng');
-          document.documentElement.lang = (lang === 'en') ? 'en' : 'zh-CN';
+          document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
         } catch (e) {
-          // localStorage 不可用时保持默认中文
+          document.documentElement.lang = 'en';
         }
       })();
     </script>
   </head>
-  <body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
